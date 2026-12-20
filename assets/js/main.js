@@ -26,14 +26,14 @@
   };
   let fadeEnd, themeTransition;
   themeButton?.addEventListener('click', () => {
-    if (samsungInternet || reduceMotion.matches) return toggleTheme();
-    if (document.startViewTransition) {
+    if (reduceMotion.matches) return toggleTheme();
+    if (!samsungInternet && document.startViewTransition) {
       if (themeTransition) return;
       themeTransition = document.startViewTransition(toggleTheme);
       themeTransition.finished.catch(() => {}).finally(() => { themeTransition = null; });
       return;
     }
-    // Older engines can interpolate colours without the snapshot API.
+    // Fade colours in place on Samsung Internet and browsers without snapshots.
     root.classList.add('theme-fade');
     toggleTheme();
     clearTimeout(fadeEnd);

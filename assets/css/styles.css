@@ -752,11 +752,11 @@ a[href], button {
     animation-duration: 680ms;
     animation-timing-function: cubic-bezier(.42, 0, .25, 1);
   }
-  .theme-fade :is(body, .nav-link, .button, .icon-button, .section *, .hero, .hero *) {
-    transition: color 680ms ease, background-color 680ms ease, border-color 680ms ease,
-      box-shadow 680ms ease, transform 150ms ease;
+  .theme-fade :is(body, .nav, .nav-link, .nav-bubble, .button, .icon-button, .section *, .hero, .hero *, .site-footer, .site-footer *) {
+    transition: color 680ms cubic-bezier(.42, 0, .25, 1), background-color 680ms cubic-bezier(.42, 0, .25, 1), border-color 680ms cubic-bezier(.42, 0, .25, 1),
+      box-shadow 680ms cubic-bezier(.42, 0, .25, 1), transform 150ms ease;
   }
-  .theme-fade .nav-glass { transition: background-color 680ms ease; }
+  .theme-fade .nav-glass { transition: background-color 680ms cubic-bezier(.42, 0, .25, 1); }
 }
 @media (forced-colors: active) { .nav-link.active { text-decoration: underline; } }
 
@@ -927,20 +927,36 @@ html[data-theme="dark"][data-device="phone"] .nav-bubble {
   opacity: 0.78;
 }
 
+/* Firefox: use native blur and a translucent, highlighted rim without SVG backdrop displacement. */
+@supports (-moz-appearance: none) {
+  html[data-theme] .site-header .nav .nav-glass {
+    --glass-wash: rgb(223 238 255 / 38%);
+    background:
+      linear-gradient(115deg, rgb(255 255 255 / 20%), transparent 30% 74%, rgb(136 197 255 / 13%)),
+      linear-gradient(180deg, rgb(255 255 255 / 12%), transparent 48%, rgb(105 161 232 / 8%)),
+      var(--glass-wash);
+    backdrop-filter: blur(9px) saturate(150%);
+    box-shadow: var(--shell-shadow);
+    border-color: var(--edge);
+  }
+  html[data-theme="dark"] .site-header .nav .nav-glass {
+    --glass-wash: rgb(5 17 37 / 34%);
+  }
+}
 @media (prefers-reduced-transparency: reduce) {
-  html .nav .nav-glass, html[data-device="phone"] .nav .nav-links {
+  html[data-theme] .site-header .nav .nav-glass, html[data-device="phone"] .nav .nav-links {
     background: var(--nav-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   html .nav :is(.icon-button, .nav-bubble) { background: var(--nav-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (forced-colors: active) {
-  html .nav .nav-glass, html[data-device="phone"] .nav .nav-links {
+  html[data-theme] .site-header .nav .nav-glass, html[data-device="phone"] .nav .nav-links {
     background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html .nav .nav-glass, html[data-device="phone"] .nav .nav-links { background: var(--nav-solid); }
+  html[data-theme] .site-header .nav .nav-glass { background: var(--nav-solid); }
 }
 
 

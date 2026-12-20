@@ -1,4 +1,4 @@
-# Rahul Narayanan Portfolio | Revision 30
+# Rahul Narayanan Portfolio | Revision 31
 
 Open `index.html` in a browser, or run `python -m http.server 8000` in its folder and visit `http://localhost:8000`. The ZIP contains the complete static site with local fonts, images and the resume. No build or package installation is required.
 
@@ -18,4 +18,6 @@ The sensor scans the room and detects the pointer only while the dashed ring is 
 
 Extract the ZIP and keep `index.html` and the `assets` directory together at the root of the published branch. Keep filename capitalisation intact.
 
-Samsung Internet changes theme directly and keeps a fixed toolbar colour.
+Samsung Internet fades colours in place over 680 ms and keeps a fixed toolbar colour.
+
+Firefox uses a translucent gradient with native blur and saturation in place of SVG refraction.
