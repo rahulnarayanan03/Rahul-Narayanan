@@ -1,4 +1,4 @@
-# Rahul Narayanan Portfolio | Revision 28
+# Rahul Narayanan Portfolio | Revision 29
 
 Open `index.html` in a browser, or run `python -m http.server 8000` in its folder and visit `http://localhost:8000`. The ZIP contains the complete static site with local fonts, images and the resume. No build or package installation is required.
 
@@ -12,7 +12,7 @@ The education table retains its original width and full degree wording; the vari
 
 ## LiDAR
 
-The sensor scans the room and detects the pointer only while the dashed ring is visible. The hollow pointer is fully opaque. The 45% opaque dashed ring follows the native pointer in a separate layer underneath the text and LiDAR returns, and progressively fades as it crosses towards the navigation bar or an edge of the introductory section. Blue points map the walls. Gold points follow the outside of the ring, switching to the inside when it encloses the sensor. Each dot stays where it was measured as it fades, including wall points underneath the ring. Hiding the ring clears the gold returns. The simulation updates its target on scroll, even when the mouse is still. It caches geometry on layout changes and applies pointer positions directly to a separate compositor layer; the cursor itself is never replaced with the dashed ring. The scan sits beneath the text on narrower screens. Range rings are static, and the canvas covers the scan area only. Canvas draws are batched and limited to 30 Hz when idle and 60 Hz during active pointer movement. Rendering pauses when the scan is off screen or the tab is hidden. Reduced motion gives a still scan. Speed, point lifetime and geometry are in `assets/js/main.js`.
+The sensor scans the room and detects the pointer only while the dashed ring is visible. The hollow pointer is fully opaque. The 45% opaque dashed ring follows the native pointer in a separate layer underneath the text and LiDAR returns, and progressively fades as it crosses towards the navigation bar or an edge of the introductory section. Blue points map the walls. Gold points follow the outside of the ring, switching to the inside when it encloses the sensor. Each dot stays where it was measured as it fades, including wall points underneath the ring. Hiding the ring clears the gold returns. The simulation updates its target on scroll, even when the mouse is still. It caches geometry on layout changes and applies pointer positions directly to a separate compositor layer; the cursor itself is never replaced with the dashed ring. Phones omit the hero scan entirely. Stacked tablets retain it beneath the text. Range rings are static, and the canvas covers the scan area only. Canvas draws are batched and limited to 30 Hz when idle and 60 Hz during active pointer movement. Rendering pauses when the scan is off screen or the tab is hidden. Reduced motion gives a still scan. Speed, point lifetime and geometry are in `assets/js/main.js`.
 
 ## GitHub Pages
 

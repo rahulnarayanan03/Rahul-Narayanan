@@ -1025,3 +1025,52 @@ html[data-theme="dark"] .nav .icon-button::before {
 @media (prefers-reduced-motion: reduce) {
   .launch-screen { display: none; }
 }
+
+/* Phone layout, including landscape handsets. */
+:root[data-device="phone"] .hero {
+  min-height: 0;
+  padding: calc(var(--header-h) + 1.25rem + env(safe-area-inset-top, 0px)) 0 1.5rem;
+}
+:root[data-device="phone"] .site-header {
+  top: calc(var(--inset) + .6rem + env(safe-area-inset-top, 0px));
+}
+:root[data-device="phone"] :is(.lidar, .pointer-ring) { display: none; }
+:root[data-device="phone"] .hero-copy { width: 100%; position: relative; }
+:root[data-device="phone"] .byline { margin-bottom: .65rem; padding-right: 28%; }
+:root[data-device="phone"] .byline strong { font-size: 1.05rem; }
+:root[data-device="phone"] .byline span { font-size: .92rem; }
+:root[data-device="phone"] .byline-photo {
+  position: absolute; right: 3px; top: 3.25rem;
+  width: clamp(60px, 23cqi, 96px);
+}
+:root[data-device="phone"] .hero h1 {
+  font-size: clamp(1.5rem, 9.65cqi, 3.5rem);
+  font-stretch: 100%;
+  margin-bottom: 1.15rem;
+}
+:root[data-device="phone"] .hero-focus { font-size: 1.04rem; line-height: 1.4; }
+:root[data-device="phone"] :is(.hero-lede, .hero-goal) { line-height: 1.55; }
+:root[data-device="phone"] .hero-actions { gap: .55rem; margin: 1.15rem 0 1.35rem; }
+:root[data-device="phone"] .hero-actions .button {
+  font-size: .9rem; padding-inline: .45rem; min-height: 46px; white-space: nowrap;
+}
+:root[data-device="phone"] .nav-links {
+  gap: 0; padding: .28rem; justify-content: safe center;
+  left: max(8px, env(safe-area-inset-left, 0px));
+  right: max(8px, env(safe-area-inset-right, 0px));
+}
+:root[data-device="phone"] .nav-link {
+  flex: 1 0 auto; justify-content: center; padding-inline: .18rem;
+  font-size: clamp(.78rem, 3.65vw, .95rem); min-height: 46px;
+}
+:root[data-device="phone"] .spec div { gap: .15rem; padding-block: .65rem; }
+:root[data-device="phone"] .spec .degree-value { font-size: 1rem; line-height: 1.45; }
+:root[data-device="phone"] .feature-intro { grid-template-columns: 1fr; gap: 1rem; }
+:root[data-device="phone"] .feature-art { justify-self: center; max-width: 20rem; }
+:root[data-device="phone"] .feature-chess .feature-art { max-width: 14rem; }
+:root[data-device="phone"] .feature .project-card-body > .chips { padding-top: 1rem; }
+:root[data-device="phone"] .contact-grid { grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  :root[data-device="phone"] .nav-link { font-stretch: 90%; }
+  :root[data-device="phone"] .brand { font-stretch: 96%; font-size: .92rem; }
+}

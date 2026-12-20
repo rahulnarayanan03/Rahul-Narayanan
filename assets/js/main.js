@@ -193,6 +193,9 @@
      point that fades like a phosphor trace. Rays that hit the obstacle are drawn gold.
      Only a visible cursor ring can produce a gold return.
      ========================================================================== */
+  // Delay canvas creation until the page actually has a non-phone layout.
+  const isPhone = () => root.dataset.device === 'phone';
+  function initScan() {
   const hero = document.querySelector('[data-hero]');
   const canvas = document.querySelector('[data-lidar]');
   if (!hero || !canvas || !canvas.getContext) { applyThemeUi(); return; }
@@ -455,7 +458,7 @@
   };
 
   const start = () => {
-    if (running || reduceMotion.matches || !visible || document.hidden) return;
+    if (isPhone() || running || reduceMotion.matches || !visible || document.hidden) return;
     running = true;
     tPrev = performance.now();
     rafId = requestAnimationFrame(frame);
@@ -477,6 +480,7 @@
 
   const setup = () => {
     stop();
+    if (isPhone()) { stopTracking(); return; }
     build();
     measurePointerGeometry();
     syncTarget();
@@ -527,7 +531,7 @@
     ring.style.opacity = String(RING_OPACITY * level / FADE_LEVELS);
   };
   const syncTarget = () => {
-    if (!geometry || !pointerKnown || !ringInput.matches || reduceMotion.matches || document.hidden) return showRing(0);
+    if (isPhone() || !geometry || !pointerKnown || !ringInput.matches || reduceMotion.matches || document.hidden) return showRing(0);
     target.x = clientX + window.scrollX - geometry.left;
     target.y = clientY + window.scrollY - geometry.top;
     const edge = Math.min(target.x, target.y, geometry.width - target.x, geometry.height - target.y);
@@ -582,13 +586,23 @@
   reduceMotion.addEventListener?.('change', setup);
   themeChanged.add(() => {
     readColours();
-    if (W) reduceMotion.matches ? drawStatic() : drawFrame(tClock, angle, true);
+    if (!isPhone() && W) reduceMotion.matches ? drawStatic() : drawFrame(tClock, angle, true);
   });
 
   new MutationObserver(scheduleSetup).observe(root, { attributes: true, attributeFilter: ['data-layout', 'data-device'] });
 
   applyThemeUi();
   scheduleSetup();
+  }
+  if (isPhone()) {
+    applyThemeUi();
+    const deviceObserver = new MutationObserver(() => {
+      if (isPhone()) return;
+      deviceObserver.disconnect();
+      initScan();
+    });
+    deviceObserver.observe(root, { attributes: true, attributeFilter: ['data-device'] });
+  } else initScan();
 })();
 
 /* Replay each project while its illustration is visible. */

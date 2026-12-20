@@ -20,8 +20,8 @@
     var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var touch = coarse || (navigator.maxTouchPoints > 0 && !canHover);
     var device = w < 700 ? 'phone' : (w < 1100 ? 'tablet' : 'desktop');
-    if (touch && short < 520) device = 'phone';              /* phones held sideways stay phones */
-    if (touch && short >= 520 && short < 1100 && w >= 700) device = 'tablet';   /* wide touch screens are still tablets */
+    if (touch && (short < 520 || (navigator.userAgentData?.mobile && short < 700))) device = 'phone';              /* phones held sideways stay phones */
+    else if (touch && short >= 520 && short < 1100 && w >= 700) device = 'tablet';   /* wide touch screens are still tablets */
     var stacked = w < 900 || w / h < 0.95;                   /* narrow or portrait: stack the hero */
     var set = function (k, v) { if (d.dataset[k] !== v) d.dataset[k] = v; };
     set('device', device);
@@ -32,8 +32,8 @@
   };
   window.rnClassify();
 </script>
-<link href="assets/css/styles.css?v=68" rel="stylesheet"/>
-<script defer="" src="assets/js/main.js?v=54"></script>
+<link href="assets/css/styles.css?v=69" rel="stylesheet"/>
+<script defer="" src="assets/js/main.js?v=55"></script>
 </head>
 <body>
 <div class="launch-screen" aria-hidden="true">
