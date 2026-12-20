@@ -1,26 +1,45 @@
 <!DOCTYPE html>
+
 <html data-theme="dark" lang="en-AU">
- <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <meta content="Portfolio of Rahul Narayanan, a final-year Mechatronic Engineering (Honours) student focused on robotics, embedded software, autonomous systems and systems integration." name="description">
-  <meta content="#07111f" name="theme-color">
-  <title>
-   Rahul Narayanan | Mechatronics Engineer
-  </title>
-  <link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml">
-  <script>
-   document.documentElement.classList.add('js')
-  </script>
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="assets/css/styles.css?v=38" rel="stylesheet">
-  <script defer src="assets/js/main.js?v=38">
-  </script>
- </head>
- <body>
-  <svg aria-hidden="true" class="glass-defs" focusable="false">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Portfolio of Rahul Narayanan, a Mechatronic Engineering graduate focused on robotics, embedded software, autonomous systems and multidisciplinary systems integration." name="description"/>
+<meta content="#07111f" name="theme-color"/>
+<title>Rahul Narayanan | Mechatronics Engineer</title>
+<link href="assets/icons/favicon.svg?v=12" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="assets/fonts/archivo-latin-wdth-normal.woff2" rel="preload" type="font/woff2"/>
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('rn-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  /* Detects what kind of screen this is and exposes it as attributes on <html>.
+     CSS and the LiDAR hero both read these, so the page reshapes itself. */
+  window.rnClassify = function () {
+    var d = document.documentElement, w = window.innerWidth, h = window.innerHeight, short = Math.min(w, h);
+    var coarse = window.matchMedia('(pointer: coarse)').matches;
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var touch = coarse || (navigator.maxTouchPoints > 0 && !canHover);
+    var device = w < 700 ? 'phone' : (w < 1100 ? 'tablet' : 'desktop');
+    if (touch && short < 520) device = 'phone';              /* phones held sideways stay phones */
+    if (touch && short >= 520 && short < 1100 && w >= 700) device = 'tablet';   /* wide touch screens are still tablets */
+    var stacked = w < 900 || w / h < 0.95;                   /* narrow or portrait: stack the hero */
+    var set = function (k, v) { if (d.dataset[k] !== v) d.dataset[k] = v; };
+    set('device', device);
+    set('input', touch ? 'touch' : 'mouse');
+    set('layout', stacked ? 'stacked' : 'split');
+    var stage = Math.round(Math.max(260, Math.min(h * 0.4, 520)));
+    d.style.setProperty('--stage-h', stage + 'px');
+  };
+  window.rnClassify();
+</script>
+<link href="assets/css/styles.css?v=68" rel="stylesheet"/>
+<script defer="" src="assets/js/main.js?v=54"></script>
+</head>
+<body>
+<div class="launch-screen" aria-hidden="true">
+  <img class="launch-mark" src="assets/icons/favicon.svg?v=12" width="72" height="72" alt=""/>
+</div>
+<svg aria-hidden="true" class="glass-defs" focusable="false">
    <filter filterunits="objectBoundingBox" height="140%" id="glass-distortion" width="140%" x="-20%" y="-20%">
     <feturbulence basefrequency="0.008 0.014" numoctaves="2" result="noise" seed="7" type="fractalNoise">
     </feturbulence>
@@ -30,1496 +49,409 @@
     </fedisplacementmap>
    </filter>
   </svg>
-  <a class="skip-link" href="#main">
-   Skip to content
-  </a>
-  <header class="site-header">
-   <nav aria-label="Primary navigation" class="nav container">
-    <a aria-label="Rahul Narayanan home" class="brand" href="#top">
-     <img alt aria-hidden="true" class="brand-mark" src="assets/icons/favicon.svg">
-     <span class="brand-text">
-      Rahul Narayanan
-     </span>
-    </a>
-    <div class="nav-links" data-nav-links>
-     <span aria-hidden="true" class="nav-pill">
-     </span>
-     <a class="nav-link" href="#about">
-      <span class="nav-label-full">
-       About
-      </span>
-      <span class="nav-label-compact">
-       About
-      </span>
-     </a>
-     <a class="nav-link" href="#projects">
-      <span class="nav-label-full">
-       Projects
-      </span>
-      <span class="nav-label-compact">
-       Work
-      </span>
-     </a>
-     <a class="nav-link" href="#experience">
-      <span class="nav-label-full">
-       Experience
-      </span>
-      <span class="nav-label-compact">
-       Exp
-      </span>
-     </a>
-     <a class="nav-link" href="#skills">
-      <span class="nav-label-full">
-       Skills
-      </span>
-      <span class="nav-label-compact">
-       Skills
-      </span>
-     </a>
-     <a class="nav-link" href="#resume">
-      <span class="nav-label-full">
-       Resume
-      </span>
-      <span class="nav-label-compact">
-       CV
-      </span>
-     </a>
-     <a class="nav-link" href="#documents">
-      <span class="nav-label-full">
-       Documents
-      </span>
-      <span class="nav-label-compact">
-       Docs
-      </span>
-     </a>
-     <a class="nav-link" href="#contact">
-      <span class="nav-label-full">
-       Contact
-      </span>
-      <span class="nav-label-compact">
-       Contact
-      </span>
-     </a>
-    </div>
-    <div class="nav-actions">
-     <button aria-label="Switch theme" class="icon-button" data-theme-toggle type="button">
-      <span aria-hidden="true" class="theme-icon">
-      </span>
-      <span class="theme-label">
-       Light
-      </span>
-     </button>
-     <button aria-expanded="false" aria-label="Open navigation" class="menu-button" data-menu-toggle type="button">
-      <svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20">
-       <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8">
-       </path>
-      </svg>
-     </button>
-    </div>
-   </nav>
-  </header>
-  <main id="main">
-   <section class="hero hero-v2" id="top">
-    <div class="container hero-grid hero-grid-v2">
-     <div class="hero-copy-block reveal">
-      <div class="hero-title-cluster">
-       <h1>
-        Mechatronics
-        <span>
-         Engineer
-        </span>
-       </h1>
-       <figure aria-label="Portrait of Rahul Narayanan" class="mobile-hero-profile">
-        <a aria-label="View Rahul Narayanan on LinkedIn" class="profile-link" href="https://www.linkedin.com/in/rahul-narayanan-mtrn/" rel="noopener" target="_blank">
-         <img alt="Portrait of Rahul Narayanan" fetchpriority="high" height="271" loading="eager" src="assets/images/rahul-narayanan-profile.png" width="292">
-        </a>
-       </figure>
-      </div>
-      <p class="hero-specialism">
-       Robotics
-       <span>
-        &bull;
-       </span>
-       Embedded Software
-       <span>
-        &bull;
-       </span>
-       Autonomous Systems
-      </p>
-      <p class="hero-copy">
-       Final-year Bachelor of Engineering (Honours) student at UTS, graduating in November 2026 and on track for First Class Honours. I have practical experience across ESP32 firmware, Raspberry Pi robotics, ROS 2, computer vision, NVIDIA Jetson evaluation, requirements definition and hardware-software integration.
-      </p>
-      <div class="hero-actions">
-       <a class="button button-primary" href="#projects">
-        Explore my work
-        <svg aria-hidden="true" height="10" viewbox="0 0 20 20" width="10">
-         <path d="m5 12 14 0m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
-         </path>
-        </svg>
-       </a>
-       <a class="button button-secondary" href="#resume">
-        View resume
-       </a>
-      </div>
-      <div class="hero-goal">
-       <span>
-        Looking for
-       </span>
-       <strong>
-        Early-career robotics and autonomous systems roles focused on embedded software and systems integration.
-       </strong>
-      </div>
-      <p class="hero-note">
-       Sydney, Australia
-      </p>
-     </div>
-     <div aria-label="Engineering profile and evidence" class="hero-showcase hero-showcase-v2 reveal">
-      <div class="profile-summary">
-       <figure class="profile-photo profile-photo-v2">
-        <a aria-label="View Rahul Narayanan on LinkedIn" class="profile-link" href="https://www.linkedin.com/in/rahul-narayanan-mtrn/" rel="noopener" target="_blank">
-         <img alt="Portrait of Rahul Narayanan" fetchpriority="high" height="271" loading="eager" src="assets/images/rahul-narayanan-profile.png" width="292">
-        </a>
-       </figure>
-       <div>
-        <span class="eyebrow">
-         Engineering snapshot
-        </span>
-        <h2>
-         Building complete systems, not isolated parts.
-        </h2>
-        <p>
-         Industry work and projects across embedded firmware, sensing, autonomy and system integration.
-        </p>
-       </div>
-      </div>
-      <div class="hero-proof-grid">
-       <article class="hero-proof hero-proof-featured">
-        <span class="proof-label">
-         Optik Consultancy
-        </span>
-        <strong>
-         AU$70k
-         <span aria-hidden="true">
-          &rarr;
-         </span>
-         &lt;AU$300
-        </strong>
-        <p>
-         Helped transform a non-portable respiratory-testing system into an accurate handheld prototype.
-        </p>
-       </article>
-       <article class="hero-proof">
-        <span class="proof-label">
-         Pavement Management Services
-        </span>
-        <strong>
-         Edge compute + cameras
-        </strong>
-        <p>
-         Defining requirements and evaluating NVIDIA Jetson and camera hardware for a modular rooftop system.
-        </p>
-       </article>
-       <article class="hero-proof">
-        <span class="proof-label">
-         Current capstone
-        </span>
-        <strong>
-         Follow-Me Cooling Cart
-        </strong>
-        <p>
-         ROS 2, LiDAR, computer vision, path planning and motion control on Raspberry Pi.
-        </p>
-       </article>
-      </div>
-      <div aria-label="System integration focus" class="integration-strip">
-       <span>
-        Sense
-       </span>
-       <i aria-hidden="true">
-        &rarr;
-       </i>
-       <span>
-        Decide
-       </span>
-       <i aria-hidden="true">
-        &rarr;
-       </i>
-       <span>
-        Control
-       </span>
-       <i aria-hidden="true">
-        &rarr;
-       </i>
-       <span>
-        Integrate
-       </span>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section aria-label="Key profile metrics" class="metrics metrics-v2">
-    <div class="container metric-grid reveal">
-     <div class="metric">
-      <strong>
-       75.67
-      </strong>
-      <span>
-       Current WAM
-      </span>
-     </div>
-     <div class="metric">
-      <strong>
-       2
-      </strong>
-      <span>
-       Engineering engagements
-      </span>
-     </div>
-     <div class="metric">
-      <strong>
-       5
-      </strong>
-      <span>
-       Featured engineering projects
-      </span>
-     </div>
-     <div class="metric">
-      <strong>
-       3
-      </strong>
-      <span>
-       High Distinction projects
-      </span>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="about">
-    <div class="container approach-grid">
-     <div class="approach-intro reveal">
-      <span class="eyebrow">
-       About
-      </span>
-      <div class="section-heading">
-       <h2>
-        From coursework to shipped hardware.
-       </h2>
-      </div>
-      <p>
-       I am a final-year Bachelor of Engineering (Honours) student majoring in Mechatronic Engineering at UTS, on track for First Class Honours and graduating in November 2026. I started my degree at Macquarie University in 2022 and transferred to UTS in 2024 to focus more directly on robotics and embedded systems.
-      </p>
-      <p>
-       My work spans embedded firmware, ROS 2 robotics, computer vision and the full stack that connects hardware to software: from tuning accelerometer thresholds on a custom PCB, to leading the embedded architecture on a clinical device prototype, to building a tour-guide robot that recognises paintings and narrates them.
-      </p>
-      <p>
-       I like working at the point where mechanical, electrical and software constraints all meet, because that is usually where the real engineering problem is.
-      </p>
-     </div>
-     <div class="approach-steps reveal">
-      <div class="about-method-heading">
-       <h3>
-        Systems thinking, backed by practical testing.
-       </h3>
-       <p>
-        My strongest work sits at the boundaries between software, electronics and mechanical hardware. I focus on interfaces early because that is where integration problems usually appear.
-       </p>
-      </div>
-      <div class="approach-step">
-       <span class="step-index">
-        01
-       </span>
-       <div>
-        <h3>
-         Define the whole system
-        </h3>
-        <p>
-         Clarify required behaviour, operating conditions, constraints and subsystem responsibilities before implementation.
-        </p>
-       </div>
-      </div>
-      <div class="approach-step">
-       <span class="step-index">
-        02
-       </span>
-       <div>
-        <h3>
-         Design clear interfaces
-        </h3>
-        <p>
-         Structure data flow, firmware states, sensor inputs and hardware connections so each part can be tested independently.
-        </p>
-       </div>
-      </div>
-      <div class="approach-step">
-       <span class="step-index">
-        03
-       </span>
-       <div>
-        <h3>
-         Integrate early
-        </h3>
-        <p>
-         Bring subsystems together before the final stage, then debug timing, communications and physical constraints while changes are manageable.
-        </p>
-       </div>
-      </div>
-      <div class="approach-step">
-       <span class="step-index">
-        04
-       </span>
-       <div>
-        <h3>
-         Validate with evidence
-        </h3>
-        <p>
-         Test under realistic conditions, record what failed, refine the design and confirm performance after integration.
-        </p>
-       </div>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section section-soft" id="projects">
-    <div class="container">
-     <div class="section-heading reveal">
-      <span class="eyebrow">
-       Selected work
-      </span>
-      <h2>
-       Projects with clear engineering evidence.
-      </h2>
-      <p>
-       The case studies focus on the architecture, my contribution, the decisions made and how the system was tested or benchmarked.
-      </p>
-     </div>
-     <div class="project-grid project-grid-v2">
-      <article class="project-card reveal project-card-priority" style="--card-accent:#38d3c5">
-       <div class="card-top">
-        <span class="project-number">
-         CAPSTONE
-        </span>
-        <span class="tag">
-         In progress
-        </span>
-       </div>
-       <div class="card-body">
-        <h3>
-         Follow-Me Cooling Cart
-        </h3>
-        <p>
-         Developing an autonomous battery-powered cart for reliable user tracking and stable transport in outdoor environments.
-        </p>
-        <div class="project-proof-line">
-         Outdoor autonomy + system integration
-        </div>
-        <div class="tech-list">
-         <span class="tech">
-          ROS 2
-         </span>
-         <span class="tech">
-          Raspberry Pi
-         </span>
-         <span class="tech">
-          LiDAR
-         </span>
-         <span class="tech">
-          YOLO
-         </span>
-         <span class="tech">
-          Python
-         </span>
-        </div>
-       </div>
-       <div class="card-bottom">
-        <span>
-         Perception, planning and motion
-        </span>
-       </div>
-      </article>
-      <article class="project-card reveal project-card-priority" style="--card-accent:#7ca8ff">
-       <div class="card-top">
-        <span class="project-number">
-         C++ / AI
-        </span>
-        <span class="tag">
-         In progress
-        </span>
-       </div>
-       <div class="card-body">
-        <h3>
-         Osprey Chess Engine
-        </h3>
-        <p>
-         A self-initiated C++ UCI chess engine focused on search optimisation, evaluation strength and iterative performance development.
-        </p>
-        <div class="project-proof-line">
-         Wins against a ~1900 Elo chess bot
-        </div>
-        <div class="tech-list">
-         <span class="tech">
-          C++
-         </span>
-         <span class="tech">
-          UCI
-         </span>
-         <span class="tech">
-          Bitboards
-         </span>
-         <span class="tech">
-          AVX2
-         </span>
-         <span class="tech">
-          Python
-         </span>
-        </div>
-       </div>
-       <div class="card-bottom">
-        <span>
-         Search + benchmarking
-        </span>
-       </div>
-      </article>
-      <article class="project-card reveal project-card-compact" style="--card-accent:#69a8ff">
-       <div class="card-top">
-        <span class="project-number">
-         EMBEDDED
-        </span>
-        <span class="tag">
-         High Distinction
-        </span>
-       </div>
-       <div class="card-body">
-        <h3>
-         Wearable Fitness Tracker
-        </h3>
-        <p>
-         A custom wearable integrating embedded firmware, calibrated step tracking, custom PCB hardware and a real-time interface.
-        </p>
-        <div class="tech-list">
-         <span class="tech">
-          C++
-         </span>
-         <span class="tech">
-          ESP32
-         </span>
-         <span class="tech">
-          ADXL335
-         </span>
-         <span class="tech">
-          Arduino Framework
-         </span>
-        </div>
-       </div>
-       <div class="card-bottom">
-        <span>
-         Firmware + sensor integration
-        </span>
-       </div>
-      </article>
-      <article class="project-card reveal project-card-compact" style="--card-accent:#a78bfa">
-       <div class="card-top">
-        <span class="project-number">
-         ROBOTICS
-        </span>
-        <span class="tag">
-         High Distinction
-        </span>
-       </div>
-       <div class="card-body">
-        <h3>
-         Follow-Me TurtleBot
-        </h3>
-        <p>
-         A person-following robot using YOLOv8 and LiDAR with perception, navigation and control integrated in ROS.
-        </p>
-        <div class="tech-list">
-         <span class="tech">
-          ROS 1
-         </span>
-         <span class="tech">
-          YOLOv8
-         </span>
-         <span class="tech">
-          LiDAR
-         </span>
-         <span class="tech">
-          MATLAB
-         </span>
-        </div>
-       </div>
-       <div class="card-bottom">
-        <span>
-         Vision + navigation
-        </span>
-       </div>
-      </article>
-      <article class="project-card reveal project-card-compact" style="--card-accent:#f7b267">
-       <div class="card-top">
-        <span class="project-number">
-         EMBEDDED SENSING
-        </span>
-        <span class="tag">
-         High Distinction
-        </span>
-       </div>
-       <div class="card-body">
-        <h3>
-         Car Safety System
-        </h3>
-        <p>
-         An Arduino-based prototype for real-time obstacle detection with escalating visual and audible driver alerts.
-        </p>
-        <div class="tech-list">
-         <span class="tech">
-          Arduino
-         </span>
-         <span class="tech">
-          Ultrasonic Sensors
-         </span>
-         <span class="tech">
-          LCD
-         </span>
-         <span class="tech">
-          LEDs
-         </span>
-        </div>
-       </div>
-       <div class="card-bottom">
-        <span>
-         Sensing + validation
-        </span>
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section section-soft" id="experience">
-    <div class="container">
-     <div class="section-heading reveal">
-      <span class="eyebrow">
-       Experience
-      </span>
-      <h2>
-       Engineering work with real integration constraints.
-      </h2>
-      <p>
-       The engineering roles take priority here. Earlier retail and warehouse work is kept compact so the technical work has room to show what I actually did.
-      </p>
-     </div>
-     <div class="timeline timeline-v2">
-      <article class="timeline-item timeline-featured reveal">
-       <div class="timeline-date">
-        Aug 2026 - Present
-       </div>
-       <div>
-        <div class="timeline-heading-row">
-         <div>
-          <h3>
-           Embedded Software Assistant
-          </h3>
-          <div class="timeline-company">
-           PAVEMENT MANAGEMENT SERVICES
-          </div>
-         </div>
-         <span class="experience-chip">
-          Current
-         </span>
-        </div>
-        <p>
-         Defining software and functional requirements for a Phase 1 modular rooftop camera system, including camera input, data handling and compute-platform requirements. I am also evaluating NVIDIA Jetson edge-computing platforms and camera hardware, and supporting the embedded software architecture and hardware-software interfaces.
-        </p>
-        <div class="experience-evidence">
-         <strong>
-          Current focus
-         </strong>
-         <span>
-          Requirements definition, Jetson evaluation, camera selection and system interfaces.
-         </span>
-        </div>
-       </div>
-      </article>
-      <article class="timeline-item timeline-featured reveal">
-       <div class="timeline-date">
-        May 2026 - Aug 2026
-       </div>
-       <div>
-        <h3>
-         Engineering Intern | Embedded Software Lead
-        </h3>
-        <div class="timeline-company">
-         OPTIK CONSULTANCY | CLIENT: ROYAL NORTH SHORE HOSPITAL
-        </div>
-        <p>
-         Led the ESP32 embedded software architecture for a portable respiratory-testing prototype, using modular firmware for touchscreen control, sensor acquisition and processing, test sequencing, system control and data storage. I designed the finite state machine governing the interface and complete respiratory-test workflow, then supported end-to-end integration and testing.
-        </p>
-        <div class="achievement-panel">
-         <span>
-          Measured outcome
-         </span>
-         <strong>
-          AU$70,000 system
-          <i aria-hidden="true">
-           &rarr;
-          </i>
-          handheld prototype under AU$300
-         </strong>
-         <p>
-          Helped transform a non-portable respiratory-testing system into an accurate portable prototype.
-         </p>
-        </div>
-        <div class="experience-evidence">
-         <strong>
-          Technical challenge
-         </strong>
-         <span>
-          Turning a complex test workflow into reliable embedded behaviour. I approached it with modular firmware, explicit state transitions and repeated full-workflow testing.
-         </span>
-        </div>
-       </div>
-      </article>
-     </div>
-     <div class="secondary-experience reveal">
-      <span class="eyebrow">
-       Additional experience
-      </span>
-      <div class="secondary-experience-grid">
-       <article>
-        <strong>
-         MYER
-        </strong>
-        <span>
-         Christmas Casual | Oct 2023 - Feb 2024
-        </span>
-        <p>
-         Customer service and accurate transaction handling during high-volume Christmas trading.
-        </p>
-       </article>
-       <article>
-        <strong>
-         INDUSTRIAL ENGRAVING SOLUTIONS
-        </strong>
-        <span>
-         Warehouse Assistant | Sep 2023
-        </span>
-        <p>
-         Prepared, inspected and packaged high-volume solar-panel labels while maintaining quality and safety standards.
-        </p>
-       </article>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="skills">
-    <div class="container">
-     <div class="section-heading reveal">
-      <span class="eyebrow">
-       Technical capability
-      </span>
-      <h2>
-       A practical mechatronics toolkit.
-      </h2>
-      <p>
-       Grouped around the work I can apply directly, rather than one long list of technologies.
-      </p>
-     </div>
-     <div class="skills-grid">
-      <article class="project-card skill-card reveal" style="--card-accent:#38d3c5">
-       <div class="card-top">
-        <span class="project-number">
-         Software
-        </span>
-       </div>
-       <div class="card-body skill-card-body">
-        <div class="skill-list">
-         <span>
-          Python
-         </span>
-         <span>
-          C++
-         </span>
-         <span>
-          MATLAB/Simulink
-         </span>
-        </div>
-       </div>
-      </article>
-      <article class="project-card skill-card reveal" style="--card-accent:#7ca8ff">
-       <div class="card-top">
-        <span class="project-number">
-         Robotics & Autonomous Systems
-        </span>
-       </div>
-       <div class="card-body skill-card-body">
-        <div class="skill-list">
-         <span>
-          ROS 1
-         </span>
-         <span>
-          ROS 2
-         </span>
-         <span>
-          Nav2
-         </span>
-         <span>
-          Sensor Fusion
-         </span>
-         <span>
-          Path Planning
-         </span>
-        </div>
-       </div>
-      </article>
-      <article class="project-card skill-card reveal" style="--card-accent:#69a8ff">
-       <div class="card-top">
-        <span class="project-number">
-         Embedded & Electronics
-        </span>
-       </div>
-       <div class="card-body skill-card-body">
-        <div class="skill-list">
-         <span>
-          Arduino
-         </span>
-         <span>
-          STM32
-         </span>
-         <span>
-          Raspberry Pi
-         </span>
-         <span>
-          ESP32
-         </span>
-         <span>
-          NVIDIA Jetson
-         </span>
-         <span>
-          PWM Motor Control
-         </span>
-         <span>
-          PCB Design & Assembly
-         </span>
-         <span>
-          Electronic Testing
-         </span>
-        </div>
-       </div>
-      </article>
-      <article class="project-card skill-card reveal" style="--card-accent:#a78bfa">
-       <div class="card-top">
-        <span class="project-number">
-         AI & Computer Vision
-        </span>
-       </div>
-       <div class="card-body skill-card-body">
-        <div class="skill-list">
-         <span>
-          YOLO
-         </span>
-         <span>
-          OpenCV
-         </span>
-         <span>
-          DeepSORT
-         </span>
-        </div>
-       </div>
-      </article>
-      <article class="project-card skill-card reveal" style="--card-accent:#f7b267">
-       <div class="card-top">
-        <span class="project-number">
-         Systems & Validation
-        </span>
-       </div>
-       <div class="card-body skill-card-body">
-        <div class="skill-list">
-         <span>
-          Requirements Definition
-         </span>
-         <span>
-          System Integration
-         </span>
-         <span>
-          Verification & Validation
-         </span>
-         <span>
-          Fault Isolation
-         </span>
-         <span>
-          Technical Documentation
-         </span>
-        </div>
-       </div>
-      </article>
-      <article class="project-card skill-card reveal" style="--card-accent:#38d3c5">
-       <div class="card-top">
-        <span class="project-number">
-         Tools
-        </span>
-       </div>
-       <div class="card-body skill-card-body">
-        <div class="skill-list">
-         <span>
-          Git
-         </span>
-         <span>
-          Ubuntu Linux
-         </span>
-         <span>
-          Altium Designer
-         </span>
-         <span>
-          WSL
-         </span>
-        </div>
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="resume">
-    <div class="container">
-     <div class="section-heading resume-section-heading reveal">
-      <span class="eyebrow">
-       Resume
-      </span>
-     </div>
-     <div class="resume-doc">
-      <div class="resume-doc-head">
-       <div>
-        <h3>
-         Rahul Narayanan
-        </h3>
-        <div class="inline-links">
-         <a href="mailto:Rahulnarayanan5@outlook.com">
-          Rahulnarayanan5@outlook.com
-         </a>
-         <a href="https://www.linkedin.com/in/rahul-narayanan-mtrn/" rel="noopener" target="_blank">
-          LinkedIn
-         </a>
-         <a href="https://github.com/rahulnarayanan03" rel="noopener" target="_blank">
-          GitHub
-         </a>
-        </div>
-       </div>
-       <a class="button button-secondary resume-download-button" href="assets/resume/Rahul_Narayanan_Resume.pdf" rel="noopener" target="_blank">
-        Download PDF
-       </a>
-      </div>
-      <div class="resume-block">
-       <h4>
-        Professional summary
-       </h4>
-       <p>
-        Final-year Bachelor of Engineering (Honours) student in Mechatronic Engineering at the University of Technology Sydney, graduating in November 2026 and on track for First Class Honours. Experience in robotics, embedded software and autonomous systems through industry and project work using ESP32, Raspberry Pi, ROS 2, computer vision and sensor integration. At Optik Consultancy, helped transform a non-portable AU$70,000 respiratory-testing system into an accurate handheld prototype costing under AU$300. Seeking early-career robotics and autonomous systems roles focused on embedded software and systems integration.
-       </p>
-      </div>
-      <div class="resume-block">
-       <h4>
-        Education
-       </h4>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Bachelor of Engineering (Honours) in Mechatronic Engineering (WAM: 75.67)
-         </strong>
-         <span>
-          Feb 2024 - Nov 2026
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         UNIVERSITY OF TECHNOLOGY SYDNEY
-        </div>
-       </div>
-      </div>
-      <div class="resume-block">
-       <h4>
-        Experience
-       </h4>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Embedded Software Assistant
-         </strong>
-         <span>
-          Aug 2026 - Present
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         PAVEMENT MANAGEMENT SERVICES
-        </div>
-        <ul>
-         <li>
-          Defining software and functional requirements for the Phase 1 modular rooftop camera system, including camera input, data handling and compute-platform requirements.
-         </li>
-         <li>
-          Researching and evaluating NVIDIA Jetson edge-computing platforms and camera hardware based on processing requirements, resolution, frame rate, connectivity and software compatibility.
-         </li>
-         <li>
-          Supporting development of the embedded software architecture and hardware-software interfaces between cameras, NVIDIA Jetson edge-compute hardware and supporting modules.
-         </li>
-        </ul>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Engineering Intern | Embedded Software Lead
-         </strong>
-         <span>
-          May 2026 - Aug 2026
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         OPTIK CONSULTANCY | CLIENT: ROYAL NORTH SHORE HOSPITAL
-        </div>
-        <ul>
-         <li>
-          Led development of the ESP32 embedded software architecture for a portable respiratory-testing prototype, structuring firmware into modular components for touchscreen control, sensor acquisition and processing, test sequencing, system control and data storage.
-         </li>
-         <li>
-          Designed and implemented finite state machine-based interface logic governing touchscreen inputs, screen transitions and complete respiratory-test workflows throughout the prototype operating sequence.
-         </li>
-         <li>
-          Integrated sensor acquisition, touchscreen control and data-logging functionality within the ESP32 firmware and supported testing of the complete respiratory-test workflow.
-         </li>
-        </ul>
-        <div class="resume-achievement">
-         <strong>
-          Achievement:
-         </strong>
-         Helped transform a non-portable AU$70,000 respiratory-testing system into an accurate, portable handheld prototype with a build cost of under AU$300.
-        </div>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Christmas Casual
-         </strong>
-         <span>
-          Oct 2023 - Feb 2024
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         MYER
-        </div>
-        <ul>
-         <li>
-          Delivered customer service and processed transactions accurately during high-volume Christmas trading, balancing competing priorities while maintaining clear communication, reliability and attention to detail.
-         </li>
-        </ul>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Warehouse Assistant
-         </strong>
-         <span>
-          Sep 2023
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         INDUSTRIAL ENGRAVING SOLUTIONS
-        </div>
-        <ul>
-         <li>
-          Prepared, inspected and packaged high-volume solar-panel labels to tight production deadlines, identifying defects and maintaining quality, accuracy and workplace safety standards.
-         </li>
-        </ul>
-       </div>
-      </div>
-      <div class="resume-block">
-       <h4>
-        Projects
-       </h4>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Follow-Me Cooling Cart
-         </strong>
-         <span>
-          Feb 2026 - Present
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         INDIVIDUAL CAPSTONE PROJECT
-        </div>
-        <p>
-         Developing an autonomous battery-powered cooling cart for reliable user tracking and stable transport in outdoor environments.
-        </p>
-        <ul>
-         <li>
-          Designing a multi-sensor user-tracking and localisation system using LiDAR and computer vision to handle dynamic outdoor conditions.
-         </li>
-         <li>
-          Developing real-time path planning, obstacle avoidance and motion control on Raspberry Pi for consistent system performance.
-         </li>
-        </ul>
-        <div class="tech-list">
-         <span class="tech">
-          ROS 2
-         </span>
-         <span class="tech">
-          Raspberry Pi
-         </span>
-         <span class="tech">
-          LiDAR
-         </span>
-         <span class="tech">
-          YOLO
-         </span>
-         <span class="tech">
-          Python
-         </span>
-         <span class="tech">
-          PWM Motor Control
-         </span>
-         <span class="tech">
-          Ubuntu 22.04
-         </span>
-        </div>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Osprey Chess Engine
-         </strong>
-         <span>
-          Jun 2026 - Present
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         PERSONAL PROJECT
-        </div>
-        <p>
-         Self-initiated C++ chess engine project focused on intelligent decision-making, search optimisation, performance evaluation and iterative engine development.
-        </p>
-        <ul>
-         <li>
-          Developing Osprey, a C++ UCI chess engine integrated with a Python application, implementing iterative deepening, Principal Variation Search, alpha-beta pruning, quiescence search, transposition tables and advanced move-ordering heuristics.
-         </li>
-         <li>
-          Benchmarking and optimising engine performance through automated testing, perft validation and self-play, achieving wins against a ~1900 Elo chess bot while continuing to improve playing strength against Stockfish.
-         </li>
-        </ul>
-        <div class="tech-list">
-         <span class="tech">
-          C++
-         </span>
-         <span class="tech">
-          Python
-         </span>
-         <span class="tech">
-          Multithreading
-         </span>
-         <span class="tech">
-          AVX2
-         </span>
-         <span class="tech">
-          Bitboards
-         </span>
-         <span class="tech">
-          NNUE
-         </span>
-         <span class="tech">
-          UCI
-         </span>
-         <span class="tech">
-          NumPy
-         </span>
-         <span class="tech">
-          python-chess
-         </span>
-         <span class="tech">
-          Tkinter
-         </span>
-        </div>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Wearable Fitness Tracker | High Distinction
-         </strong>
-         <span>
-          Feb 2026 - Jun 2026
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         TEAM PROJECT
-        </div>
-        <p>
-         Developed a wearable fitness tracker integrating custom PCB hardware, embedded firmware, sensor-based step tracking and real-time user interface features.
-        </p>
-        <ul>
-         <li>
-          Designed embedded software architecture using a finite state machine to manage step tracking, calibration, self-test, stopwatch, health, game and settings modes.
-         </li>
-         <li>
-          Implemented ADXL335-based step detection using calibrated acceleration data, magnitude calculation, hysteresis thresholding and cooldown filtering to reduce false counts.
-         </li>
-        </ul>
-        <div class="tech-list">
-         <span class="tech">
-          C++
-         </span>
-         <span class="tech">
-          Arduino Framework
-         </span>
-         <span class="tech">
-          ESP32
-         </span>
-         <span class="tech">
-          ADXL335
-         </span>
-         <span class="tech">
-          OLED Display
-         </span>
-         <span class="tech">
-          Altium Designer
-         </span>
-         <span class="tech">
-          PCB Design
-         </span>
-         <span class="tech">
-          GitHub
-         </span>
-        </div>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Follow-Me TurtleBot | High Distinction
-         </strong>
-         <span>
-          Oct 2025 - Nov 2025
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         TEAM PROJECT
-        </div>
-        <p>
-         Developed an autonomous TurtleBot for human following using vision and LiDAR-based obstacle avoidance.
-        </p>
-        <ul>
-         <li>
-          Developed a human-following system using YOLOv8 computer vision and LiDAR sensing for real-time target detection and tracking.
-         </li>
-         <li>
-          Implemented obstacle avoidance and tracking logic to maintain stable navigation while following a moving user.
-         </li>
-        </ul>
-        <div class="tech-list">
-         <span class="tech">
-          ROS 1
-         </span>
-         <span class="tech">
-          YOLOv8
-         </span>
-         <span class="tech">
-          LiDAR
-         </span>
-         <span class="tech">
-          Ubuntu 20.04 on WSL
-         </span>
-         <span class="tech">
-          MATLAB
-         </span>
-        </div>
-       </div>
-       <div class="resume-entry">
-        <div class="resume-entry-head">
-         <strong>
-          Car Safety System | High Distinction
-         </strong>
-         <span>
-          Oct 2024 - Nov 2024
-         </span>
-        </div>
-        <div class="resume-entry-org">
-         INDIVIDUAL PROJECT
-        </div>
-        <p>
-         Built an embedded prototype for real-time obstacle detection and driver attention alert.
-        </p>
-        <ul>
-         <li>
-          Designed and developed an Arduino-based system integrating ultrasonic sensing, distance measurement and real-time alert generation.
-         </li>
-         <li>
-          Implemented visual and audible warning logic using LCD, LED and buzzer outputs to improve driver awareness.
-         </li>
-        </ul>
-        <div class="tech-list">
-         <span class="tech">
-          Arduino
-         </span>
-         <span class="tech">
-          Ultrasonic Sensors
-         </span>
-         <span class="tech">
-          Potentiometer
-         </span>
-         <span class="tech">
-          LCD
-         </span>
-         <span class="tech">
-          LEDs
-         </span>
-         <span class="tech">
-          Buzzers
-         </span>
-        </div>
-       </div>
-      </div>
-      <div class="resume-block">
-       <h4>
-        Skills
-       </h4>
-       <div class="resume-skill-group">
-        <h5>
-         Software
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          Python
-         </span>
-         <span class="tech">
-          C++
-         </span>
-         <span class="tech">
-          MATLAB/Simulink
-         </span>
-        </div>
-       </div>
-       <div class="resume-skill-group">
-        <h5>
-         Robotics & Autonomous Systems
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          ROS 1
-         </span>
-         <span class="tech">
-          ROS 2
-         </span>
-         <span class="tech">
-          Nav2
-         </span>
-         <span class="tech">
-          Sensor Fusion
-         </span>
-         <span class="tech">
-          Path Planning
-         </span>
-        </div>
-       </div>
-       <div class="resume-skill-group">
-        <h5>
-         Embedded & Electronics
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          Arduino
-         </span>
-         <span class="tech">
-          STM32
-         </span>
-         <span class="tech">
-          Raspberry Pi
-         </span>
-         <span class="tech">
-          ESP32
-         </span>
-         <span class="tech">
-          NVIDIA Jetson
-         </span>
-         <span class="tech">
-          PWM Motor Control
-         </span>
-         <span class="tech">
-          PCB Design and Assembly
-         </span>
-         <span class="tech">
-          Electronic Testing
-         </span>
-        </div>
-       </div>
-       <div class="resume-skill-group">
-        <h5>
-         AI & Computer Vision
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          YOLO
-         </span>
-         <span class="tech">
-          OpenCV
-         </span>
-         <span class="tech">
-          DeepSORT
-         </span>
-        </div>
-       </div>
-       <div class="resume-skill-group">
-        <h5>
-         Systems & Validation
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          Requirements Definition
-         </span>
-         <span class="tech">
-          System Integration
-         </span>
-         <span class="tech">
-          Verification & Validation
-         </span>
-         <span class="tech">
-          Fault Isolation
-         </span>
-         <span class="tech">
-          Technical Documentation
-         </span>
-        </div>
-       </div>
-       <div class="resume-skill-group">
-        <h5>
-         Tools
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          Git
-         </span>
-         <span class="tech">
-          Ubuntu Linux
-         </span>
-         <span class="tech">
-          Altium Designer
-         </span>
-         <span class="tech">
-          WSL
-         </span>
-        </div>
-       </div>
-       <div class="resume-skill-group">
-        <h5>
-         Core skills
-        </h5>
-        <div class="tech-list">
-         <span class="tech">
-          Analytical Problem-Solving
-         </span>
-         <span class="tech">
-          Team Collaboration
-         </span>
-         <span class="tech">
-          Technical Communication
-         </span>
-         <span class="tech">
-          Adaptability
-         </span>
-        </div>
-       </div>
-      </div>
-      <div class="resume-block" id="documents-activation-point">
-       <h4>
-        Availability
-       </h4>
-       <p>
-        Available full-time from January 2027.
-       </p>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="section professional-documents-section" id="documents">
-    <div class="container">
-     <div class="section-heading reveal">
-      <span class="eyebrow">
-       Professional documents
-      </span>
-      <h2>
-       Reflection and application evidence.
-      </h2>
-      <p>
-       Supporting documents from my Professional Experience Review portfolio, available directly as PDFs.
-      </p>
-     </div>
-     <div class="professional-documents-grid">
-      <article class="project-card professional-document-card reveal" style="--card-accent:#38d3c5">
-       <div class="card-top document-card-topline">
-        <span class="project-number document-type">
-         Internship Reflection
-        </span>
-       </div>
-       <div class="card-body document-card-body">
-        <p>
-         Reflection on my Optik Consultancy internship, including what I expected, what I learnt, the value I can offer an employer and how the experience shaped the engineering roles I want to pursue.
-        </p>
-        <a class="button button-primary document-button" href="assets/documents/Rahul_Narayanan_Internship_Reflection.pdf" rel="noopener" target="_blank">
-         View Reflection PDF
-        </a>
-       </div>
-      </article>
-      <article class="project-card professional-document-card reveal" style="--card-accent:#7ca8ff">
-       <div class="card-top document-card-topline">
-        <span class="project-number document-type">
-         Graduate Program Cover Letter
-        </span>
-       </div>
-       <div class="card-body document-card-body">
-        <p>
-         Cover letter addressing the six selection criteria for the Industrus Engineering Graduate Program using examples from industry experience and engineering projects.
-        </p>
-        <a class="button button-primary document-button" href="assets/documents/Rahul_Narayanan_Industrus_Cover_Letter.pdf" rel="noopener" target="_blank">
-         View Cover Letter PDF
-        </a>
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="section" id="contact">
-    <div class="container">
-     <div class="section-heading reveal">
-      <span class="eyebrow">
-       Contact
-      </span>
-      <h2>
-       Get in touch.
-      </h2>
-      <p>
-       If my work lines up with what your team is building, I would be happy to have a conversation.
-      </p>
-     </div>
-     <div class="contact-panel reveal">
-      <div>
-       <span class="eyebrow">
-        Availability
-       </span>
-       <h2>
-        Interested in robotics, autonomy and embedded systems.
-       </h2>
-       <p>
-        I am seeking early-career robotics and autonomous systems roles focused on embedded software and systems integration, with full-time availability from January 2027.
-       </p>
-       <div class="inline-links">
-        <a class="button button-quiet" href="https://www.linkedin.com/in/rahul-narayanan-mtrn/" rel="noopener" target="_blank">
-         LinkedIn
-        </a>
-        <a class="button button-quiet" href="https://github.com/rahulnarayanan03" rel="noopener" target="_blank">
-         GitHub
-        </a>
-       </div>
-      </div>
-      <div class="contact-actions">
-       <a class="button button-primary" href="mailto:Rahulnarayanan5@outlook.com">
-        Email Rahul
-       </a>
-       <a class="button button-secondary" href="assets/resume/Rahul_Narayanan_Resume.pdf" rel="noopener" target="_blank">
-        Resume
-       </a>
-      </div>
-     </div>
-    </div>
-   </section>
-  </main>
- </body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header="">
+<nav aria-label="Primary navigation" class="nav container">
+<span class="nav-glass" aria-hidden="true"></span>
+<a aria-label="Rahul Narayanan, back to top" class="brand" href="#top">
+<img alt="" class="brand-mark" height="30" src="assets/icons/favicon.svg?v=12" width="30"/>
+<span class="brand-text">Rahul Narayanan</span>
+</a>
+<div class="nav-links" data-nav-links="" id="nav-links">
+<span class="nav-bubble" aria-hidden="true"></span>
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#projects">Projects</a>
+<a class="nav-link" href="#experience">Experience</a>
+<a class="nav-link" href="#skills">Skills</a>
+<a class="nav-link" href="#contact">Contact</a>
+</div>
+<div class="nav-actions">
+<button aria-label="Switch to light theme" class="icon-button" data-theme-toggle="" type="button">
+<svg aria-hidden="true" class="icon-sun" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path></svg>
+<svg aria-hidden="true" class="icon-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+</button>
+</div>
+</nav>
+</header>
+<main id="main">
+<!-- HERO -->
+<section class="hero" data-hero="" id="top">
+<svg class="pointer-ring" data-pointer-ring="" aria-hidden="true" focusable="false" fill="none" stroke-dasharray="5 4" stroke-linecap="round" width="1" height="1" xmlns="http://www.w3.org/2000/svg">
+<circle class="ring-edge" stroke-width="3.5" stroke-opacity=".8"></circle>
+<circle class="ring-dash" stroke-width="2"></circle>
+</svg>
+<div class="lidar" aria-hidden="true">
+<canvas data-lidar=""></canvas>
+</div>
+<div class="container hero-inner">
+<div class="hero-copy">
+<div class="byline">
+<a aria-label="View Rahul Narayanan on LinkedIn" class="byline-photo" href="https://www.linkedin.com/in/rahul-narayanan-mtrn/" rel="noopener" target="_blank">
+<img alt="Portrait of Rahul Narayanan" fetchpriority="high" height="271" src="assets/images/rahul-narayanan-profile.webp" width="292"/>
+</a>
+<p><strong>Rahul Narayanan</strong><span>Sydney, Australia</span></p>
+</div>
+<h1><span>Mechatronics</span> <span>Engineer</span></h1>
+<p class="hero-focus">Robotics, embedded systems, autonomous systems and systems integration</p>
+<p class="hero-lede">Bachelor of Engineering (Honours) graduate in Mechatronic Engineering from UTS, with a WAM of 75.90. Through industry experience and engineering projects, I have developed embedded firmware, robotic systems and computer vision applications, working across software, electronics and mechanical design.</p>
+<div class="hero-actions">
+<a class="button button-primary" href="#projects">Explore my work</a>
+<a class="button button-ghost" href="assets/resume/Rahul_Narayanan_Resume.pdf" rel="noopener" target="_blank">View resume</a>
+</div>
+<p class="hero-goal"><strong>Looking for</strong> graduate and junior engineering opportunities across mechatronics, robotics, embedded systems, autonomous systems and systems engineering.</p>
+</div>
+</div>
+</section>
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container about-grid">
+<div class="about-main">
+<h2>About Me</h2>
+<p>I am a Mechatronic Engineering graduate from the University of Technology Sydney, with practical experience across software, electronics, mechanical design and multidisciplinary engineering systems.</p>
+<p>My experience includes leading embedded software development for a portable respiratory-testing prototype, contributing to the design of an industry-sponsored modular camera system, developing autonomous robotic systems and independently developing a C++ chess engine.</p>
+<p>I enjoy working where mechanical, electrical and software constraints meet, with a focus on understanding requirements, designing practical solutions and validating their performance through systematic testing.</p>
+<dl class="spec"><div><dt>Degree</dt><dd class="degree-value">Bachelor of Engineering (Honours), Mechatronic Engineering, UTS</dd></div><div><dt>Completed</dt><dd>November 2026</dd></div><div><dt>WAM and Class</dt><dd>75.90 (First Class Honours)</dd></div><div><dt>Featured Projects</dt><dd>6</dd></div><div><dt>High Distinctions</dt><dd>4</dd></div><div><dt>Available</dt><dd>Full-time from January 2027</dd></div></dl>
+</div>
+<div class="about-method">
+<h3>My Engineering Approach</h3>
+<p>My strongest work sits at the boundaries between software, electronics and mechanical hardware. I focus on interfaces early because that is where integration problems usually appear.</p>
+<ol class="trace">
+<li><span aria-hidden="true" class="pad"></span><div><h4>Define The Whole System</h4><p>Clarify required behaviour, operating conditions, constraints and subsystem responsibilities before implementation.</p></div></li>
+<li><span aria-hidden="true" class="pad"></span><div><h4>Design Clear Interfaces</h4><p>Structure data flow, firmware states, sensor inputs and hardware connections so each part can be tested independently.</p></div></li>
+<li><span aria-hidden="true" class="pad"></span><div><h4>Integrate Early</h4><p>Bring subsystems together before the final stage, then debug timing, communications and physical constraints while changes are manageable.</p></div></li>
+<li><span aria-hidden="true" class="pad"></span><div><h4>Validate With Evidence</h4><p>Test under realistic conditions, record what failed, refine the design and confirm performance after integration.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+<!-- PROJECTS -->
+<section class="section section-raised" id="projects">
+<div class="container">
+<div class="section-head">
+<h2>Engineering Projects</h2>
+</div>
+<div class="project-list">
+<div class="project-grid">
+<article class="project-card tile feature feature-cart">
+<div class="project-card-head"><span class="project-category">Capstone</span><span class="project-status">Completed</span></div>
+<div class="project-card-body">
+<h3>Follow-Me Cooling Cart</h3>
+<p class="project-date">Feb 2026 - Nov 2026</p>
+<div class="feature-intro">
+<div class="feature-copy">
+<p>Designed an autonomous cooling cart for affluent golfers to transport refreshments hands-free around the course. Developed the custom chassis and drivetrain, 3D-printed structural components and tested person-following on a TurtleBot3.</p>
+</div>
+<figure class="feature-art"><svg aria-label="Illustrative top-down diagram of a cooling cart detecting obstacles with LiDAR and following a person along a curved path" class="art art-cart-diagram" role="img" viewBox="0 0 520 300">
+<defs>
+<pattern id="cart-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="art-dot" cx="1" cy="1" r="1"/></pattern>
+<linearGradient id="cart-beam"><stop class="beam-start" offset="0"/><stop class="beam-end" offset="1"/></linearGradient>
+<marker id="route-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" class="art-person"/></marker>
+</defs>
+<rect width="520" height="300" fill="url(#cart-grid)"/>
+<rect x="16" y="16" width="488" height="268" rx="12" class="art-wall"/>
+<g class="art-ranges" fill="none"><circle cx="132" cy="174" r="55"/><circle cx="132" cy="174" r="110"/></g>
+<polygon points="132,174 242.6,16.0 251.1,16.0 259.9,16.0 269.3,16.0 279.3,16.0 290.0,16.0 301.4,16.0 313.8,16.0 246.0,81.7 246.0,88.1 246.0,94.2 246.0,100.0 246.0,105.5 246.0,110.8 246.0,115.9 246.0,120.8 246.0,125.6 246.0,130.2 246.0,134.7 246.0,139.1 246.0,143.5 246.0,147.7 250.3,151.0 277.2,151.0 319.3,151.0 504.0,141.5 504.0,154.5 504.0,167.5 504.0,180.5 504.0,193.5 504.0,206.5 504.0,219.7 504.0,232.9 372.4,220.7 364.7,227.7 361.5,235.5 361.4,244.1 366.8,254.8 418.6,284.0 391.1,284.0 367.9,284.0 347.9,284.0 330.4,284.0 315.1,284.0 301.4,284.0 289.1,284.0 278.0,284.0 267.8,284.0 258.5,284.0 250.0,284.0 242.0,284.0 234.6,284.0 227.6,284.0 221.1,284.0 214.9,284.0 209.0,284.0" fill="url(#cart-beam)" opacity=".23"/>
+<line class="art-ray" style="--art-delay:0ms" x1="132" y1="174" x2="242.6" y2="16.0"/><circle class="art-hit" style="--art-delay:0ms" cx="242.6" cy="16.0" r="2.2"/>
+<line class="art-ray" style="--art-delay:95ms" x1="132" y1="174" x2="279.3" y2="16.0"/><circle class="art-hit" style="--art-delay:95ms" cx="279.3" cy="16.0" r="2.2"/>
+<line class="art-ray" style="--art-delay:190ms" x1="132" y1="174" x2="246.0" y2="81.7"/><circle class="art-hit" style="--art-delay:190ms" cx="246.0" cy="81.7" r="2.2"/>
+<line class="art-ray" style="--art-delay:285ms" x1="132" y1="174" x2="246.0" y2="105.5"/><circle class="art-hit" style="--art-delay:285ms" cx="246.0" cy="105.5" r="2.2"/>
+<line class="art-ray" style="--art-delay:380ms" x1="132" y1="174" x2="246.0" y2="125.6"/><circle class="art-hit" style="--art-delay:380ms" cx="246.0" cy="125.6" r="2.2"/>
+<line class="art-ray" style="--art-delay:475ms" x1="132" y1="174" x2="246.0" y2="143.5"/><circle class="art-hit" style="--art-delay:475ms" cx="246.0" cy="143.5" r="2.2"/>
+<line class="art-ray" style="--art-delay:570ms" x1="132" y1="174" x2="319.3" y2="151.0"/><circle class="art-hit" style="--art-delay:570ms" cx="319.3" cy="151.0" r="2.2"/>
+<line class="art-ray" style="--art-delay:665ms" x1="132" y1="174" x2="504.0" y2="180.5"/><circle class="art-hit" style="--art-delay:665ms" cx="504.0" cy="180.5" r="2.2"/>
+<line class="art-ray" style="--art-delay:760ms" x1="132" y1="174" x2="504.0" y2="232.9"/><circle class="art-hit" style="--art-delay:760ms" cx="504.0" cy="232.9" r="2.2"/>
+<line class="art-ray" style="--art-delay:855ms" x1="132" y1="174" x2="361.4" y2="244.1"/><circle class="art-hit" style="--art-delay:855ms" cx="361.4" cy="244.1" r="2.2"/>
+<line class="art-ray" style="--art-delay:950ms" x1="132" y1="174" x2="367.9" y2="284.0"/><circle class="art-hit" style="--art-delay:950ms" cx="367.9" cy="284.0" r="2.2"/>
+<line class="art-ray" style="--art-delay:1045ms" x1="132" y1="174" x2="301.4" y2="284.0"/><circle class="art-hit" style="--art-delay:1045ms" cx="301.4" cy="284.0" r="2.2"/>
+<line class="art-ray" style="--art-delay:1140ms" x1="132" y1="174" x2="258.5" y2="284.0"/><circle class="art-hit" style="--art-delay:1140ms" cx="258.5" cy="284.0" r="2.2"/>
+<line class="art-ray" style="--art-delay:1235ms" x1="132" y1="174" x2="227.6" y2="284.0"/><circle class="art-hit" style="--art-delay:1235ms" cx="227.6" cy="284.0" r="2.2"/>
+<rect x="246" y="75" width="74" height="76" rx="8" class="art-obstacle"/>
+<path d="M256 85H310V141H256Z" fill="none" class="art-detail" opacity=".6"/>
+
+<circle class="art-obstacle" cx="383" cy="240" r="22"/>
+<circle class="art-detail" fill="none" cx="383" cy="240" r="13"/>
+<path class="art-path" d="M132 174 C201 174 210 192 265 190 S351 185 368 150 S401 102 421 97" marker-end="url(#route-arrow)"/>
+<path class="art-route-pulse" d="M132 174 C201 174 210 192 265 190 S351 185 368 150 S401 102 421 97" pathLength="100"/>
+<g transform="translate(106 153)">
+<rect class="cart-wheel" x="2" y="-6" width="17" height="9" rx="3"/>
+<rect class="cart-wheel" x="2" y="39" width="17" height="9" rx="3"/>
+<rect class="cart-wheel" x="34" y="-6" width="17" height="9" rx="3"/>
+<rect class="cart-wheel" x="34" y="39" width="17" height="9" rx="3"/>
+<rect class="art-cart" width="52" height="42" rx="9"/>
+<rect class="cart-lid" x="5" y="7" width="28" height="28" rx="5"/>
+<circle class="art-cart-core" cx="26" cy="21" r="6"/>
+<circle class="art-person" cx="26" cy="21" r="2"/>
+</g>
+
+<g transform="translate(454 77)">
+<rect class="art-box" x="-21" y="-26" width="42" height="52" rx="8"/>
+<circle class="art-person" cy="-7" r="7"/>
+<path class="art-person" d="M-12 14C-12 1 12 1 12 14Z"/>
+</g>
+
+
+</svg></figure>
+</div>
+<ul class="chips"><li>ROS 2</li><li>Raspberry Pi</li><li>TurtleBot3</li><li>LiDAR</li><li>UWB</li><li>Python</li><li>C++</li><li>Nav2</li><li>CAD</li></ul>
+</div>
+</article>
+<article class="project-card tile feature feature-chess">
+<div class="project-card-head"><span class="project-category">Personal Project</span><span class="project-status">In Progress</span></div>
+<div class="project-card-body">
+<h3>Osprey Chess Engine</h3>
+<p class="project-date">Jun 2026 - Present</p>
+<div class="feature-intro">
+<div class="feature-copy">
+<p>Independent C++ UCI chess engine focused on search optimisation, evaluation strength and performance development.</p>
+<p class="proof">Wins against chess bots rated approximately 2000 Elo; perft validation and benchmarking.</p>
+</div>
+<figure class="feature-art"><svg class="art chess-art" role="img" aria-label="White knight on d5 with eight possible destinations. The animation shows it capturing the black knight on f6." viewBox="0 0 288 288"><defs><g id="osprey-pawn"><circle cx="16" cy="8" r="4.4"/><path d="M12 13H20L21 19L25 23V26H7V23L11 19Z"/></g><g id="osprey-rook"><path d="M6 5H11V9H14V5H18V9H21V5H26V13L22 16L23 22L26 24V27H6V24L9 22L10 16L6 13Z"/></g><g id="osprey-knight"><path d="M8 26H26V22L23 20C25 15 22 8 18 5L15 3L13 8L6 13L5 18L9 20L15 15L13 20L8 23Z"/><circle class="chess-eye" cx="15.5" cy="10" r="1.25"/></g><g id="osprey-bishop"><path d="M16 3C11 7 9 10 10 14C11 17 13 18 14 18L11 22L7 24V27H25V24L21 22L18 18C22 16 23 13 21 9L16 14L14.5 12.5L19.3 7.5Z"/></g><g id="osprey-queen"><path d="M5 10L11 16L10 8L16 15L22 8L21 16L27 10L23 22L26 25V27H6V25L9 22Z"/><circle cx="5" cy="7" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="22" cy="5" r="2"/><circle cx="27" cy="7" r="2"/></g><g id="osprey-king"><path d="M14.3 3H17.7V6.4H21V9.5H17.7V12H14.3V9.5H11V6.4H14.3Z"/><path d="M16 13C7 7 4 17 11 20L9 23L6 25V27H26V25L23 23L21 20C28 17 25 7 16 13Z"/></g></defs>
+<rect class="chess-frame" x="16" y="8" width="264" height="264" rx="5"/>
+<rect class="chess-tile-light" x="20" y="12" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-rook" x="20" y="12"/>
+<rect class="chess-tile-dark" x="52" y="12" width="32" height="32"/>
+<rect class="chess-tile-light" x="84" y="12" width="32" height="32"/>
+<rect class="chess-tile-dark" x="116" y="12" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-queen" x="116" y="12"/>
+<rect class="chess-tile-light" x="148" y="12" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-king" x="148" y="12"/>
+<rect class="chess-tile-dark" x="180" y="12" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-bishop" x="180" y="12"/>
+<rect class="chess-tile-light" x="212" y="12" width="32" height="32"/>
+<rect class="chess-tile-dark" x="244" y="12" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-rook" x="244" y="12"/>
+<rect class="chess-tile-dark" x="20" y="44" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="20" y="44"/>
+<rect class="chess-tile-light" x="52" y="44" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="52" y="44"/>
+<rect class="chess-tile-dark" x="84" y="44" width="32" height="32"/>
+<circle class="chess-capture" style="--art-delay:1190ms" cx="100" cy="60" r="14"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="84" y="44"/>
+<rect class="chess-tile-light" x="116" y="44" width="32" height="32"/>
+<rect class="chess-tile-dark" x="148" y="44" width="32" height="32"/>
+<circle class="chess-move" style="--art-delay:0ms" cx="164" cy="60" r="4.8"/>
+<rect class="chess-tile-light" x="180" y="44" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="180" y="44"/>
+<rect class="chess-tile-dark" x="212" y="44" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="212" y="44"/>
+<rect class="chess-tile-light" x="244" y="44" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="244" y="44"/>
+<rect class="chess-tile-light" x="20" y="76" width="32" height="32"/>
+<rect class="chess-tile-dark" x="52" y="76" width="32" height="32"/>
+<circle class="chess-move" style="--art-delay:1020ms" cx="68" cy="92" r="4.8"/>
+<rect class="chess-tile-light" x="84" y="76" width="32" height="32"/>
+<rect class="chess-tile-dark" x="116" y="76" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="116" y="76"/>
+<rect class="chess-tile-light" x="148" y="76" width="32" height="32"/>
+<rect class="chess-tile-dark osprey-target" x="180" y="76" width="32" height="32"/>
+<circle class="chess-capture" style="--art-delay:170ms" cx="196" cy="92" r="14"/>
+<use class="chess-piece-black osprey-victim" href="#osprey-knight" x="180" y="76"/>
+<rect class="chess-tile-light" x="212" y="76" width="32" height="32"/>
+<rect class="chess-tile-dark" x="244" y="76" width="32" height="32"/>
+<rect class="chess-tile-dark" x="20" y="108" width="32" height="32"/>
+<rect class="chess-tile-light" x="52" y="108" width="32" height="32"/>
+<rect class="chess-tile-dark" x="84" y="108" width="32" height="32"/>
+<rect class="chess-tile-light chess-selected" x="116" y="108" width="32" height="32"/>
+
+<rect class="chess-tile-dark" x="148" y="108" width="32" height="32"/>
+<use class="chess-piece-black" href="#osprey-pawn" x="148" y="108"/>
+<rect class="chess-tile-light" x="180" y="108" width="32" height="32"/>
+<rect class="chess-tile-dark" x="212" y="108" width="32" height="32"/>
+<rect class="chess-tile-light" x="244" y="108" width="32" height="32"/>
+<rect class="chess-tile-light" x="20" y="140" width="32" height="32"/>
+<rect class="chess-tile-dark" x="52" y="140" width="32" height="32"/>
+<circle class="chess-move" style="--art-delay:850ms" cx="68" cy="156" r="4.8"/>
+<rect class="chess-tile-light" x="84" y="140" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-bishop" x="84" y="140"/>
+<rect class="chess-tile-dark" x="116" y="140" width="32" height="32"/>
+<rect class="chess-tile-light" x="148" y="140" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="148" y="140"/>
+<rect class="chess-tile-dark" x="180" y="140" width="32" height="32"/>
+<circle class="chess-move" style="--art-delay:340ms" cx="196" cy="156" r="4.8"/>
+<rect class="chess-tile-light" x="212" y="140" width="32" height="32"/>
+<rect class="chess-tile-dark" x="244" y="140" width="32" height="32"/>
+<rect class="chess-tile-dark" x="20" y="172" width="32" height="32"/>
+<rect class="chess-tile-light" x="52" y="172" width="32" height="32"/>
+<rect class="chess-tile-dark" x="84" y="172" width="32" height="32"/>
+<circle class="chess-move" style="--art-delay:680ms" cx="100" cy="188" r="4.8"/>
+<rect class="chess-tile-light" x="116" y="172" width="32" height="32"/>
+<rect class="chess-tile-dark" x="148" y="172" width="32" height="32"/>
+<circle class="chess-move" style="--art-delay:510ms" cx="164" cy="188" r="4.8"/>
+<rect class="chess-tile-light" x="180" y="172" width="32" height="32"/>
+<rect class="chess-tile-dark" x="212" y="172" width="32" height="32"/>
+<rect class="chess-tile-light" x="244" y="172" width="32" height="32"/>
+<rect class="chess-tile-light" x="20" y="204" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="20" y="204"/>
+<rect class="chess-tile-dark" x="52" y="204" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="52" y="204"/>
+<rect class="chess-tile-light" x="84" y="204" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="84" y="204"/>
+<rect class="chess-tile-dark" x="116" y="204" width="32" height="32"/>
+<rect class="chess-tile-light" x="148" y="204" width="32" height="32"/>
+<rect class="chess-tile-dark" x="180" y="204" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="180" y="204"/>
+<rect class="chess-tile-light" x="212" y="204" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="212" y="204"/>
+<rect class="chess-tile-dark" x="244" y="204" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-pawn" x="244" y="204"/>
+<rect class="chess-tile-dark" x="20" y="236" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-rook" x="20" y="236"/>
+<rect class="chess-tile-light" x="52" y="236" width="32" height="32"/>
+<rect class="chess-tile-dark" x="84" y="236" width="32" height="32"/>
+<rect class="chess-tile-light" x="116" y="236" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-queen" x="116" y="236"/>
+<rect class="chess-tile-dark" x="148" y="236" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-king" x="148" y="236"/>
+<rect class="chess-tile-light" x="180" y="236" width="32" height="32"/>
+<rect class="chess-tile-dark" x="212" y="236" width="32" height="32"/>
+<rect class="chess-tile-light" x="244" y="236" width="32" height="32"/>
+<use class="chess-piece-white" href="#osprey-rook" x="244" y="236"/>
+<g class="osprey-mover"><use class="chess-piece-white" href="#osprey-knight" x="116" y="108"/></g>
+<text class="chess-coordinate" x="36" y="281" text-anchor="middle">a</text>
+<text class="chess-coordinate" x="10" y="32" text-anchor="middle">8</text>
+<text class="chess-coordinate" x="68" y="281" text-anchor="middle">b</text>
+<text class="chess-coordinate" x="10" y="64" text-anchor="middle">7</text>
+<text class="chess-coordinate" x="100" y="281" text-anchor="middle">c</text>
+<text class="chess-coordinate" x="10" y="96" text-anchor="middle">6</text>
+<text class="chess-coordinate" x="132" y="281" text-anchor="middle">d</text>
+<text class="chess-coordinate" x="10" y="128" text-anchor="middle">5</text>
+<text class="chess-coordinate" x="164" y="281" text-anchor="middle">e</text>
+<text class="chess-coordinate" x="10" y="160" text-anchor="middle">4</text>
+<text class="chess-coordinate" x="196" y="281" text-anchor="middle">f</text>
+<text class="chess-coordinate" x="10" y="192" text-anchor="middle">3</text>
+<text class="chess-coordinate" x="228" y="281" text-anchor="middle">g</text>
+<text class="chess-coordinate" x="10" y="224" text-anchor="middle">2</text>
+<text class="chess-coordinate" x="260" y="281" text-anchor="middle">h</text>
+<text class="chess-coordinate" x="10" y="256" text-anchor="middle">1</text>
+</svg></figure>
+</div>
+<ul class="chips"><li>C++</li><li>UCI</li><li>Bitboards</li><li>AVX2</li><li>Python</li></ul>
+</div>
+</article>
+<article class="project-card tile" id="traffic-sign-recognition">
+<div class="project-card-head"><span class="project-category">Computer Vision</span><span class="grade">High Distinction</span></div>
+<div class="project-card-body"><h3>Traffic Sign Recognition Algorithm</h3><p class="project-date">Oct 2026 - Nov 2026</p><p>Developed and trained a custom convolutional neural network to recognise four categories of traffic signs, with a graphical interface displaying predicted sign categories and confidence scores.</p><p class="row-sub">99.96% test accuracy on cropped traffic sign images.</p>
+<ul class="chips"><li>Python</li><li>CNN</li><li>Deep Learning</li><li>Image Processing</li><li>Tkinter</li></ul></div>
+</article>
+<article class="project-card tile">
+<div class="project-card-head"><span class="project-category">Embedded Systems</span><span class="grade">High Distinction</span></div>
+<div class="project-card-body"><h3>Wearable Fitness Tracker (LumoStep)</h3><p class="project-date">Feb 2026 - Jun 2026</p><p>A custom wearable integrating embedded firmware, calibrated step tracking, custom PCB hardware and a real-time interface.</p><p class="row-sub">Firmware and sensor integration</p>
+<ul class="chips"><li>C++</li><li>ESP32</li><li>ADXL335</li><li>Arduino Framework</li></ul></div>
+</article>
+<article class="project-card tile">
+<div class="project-card-head"><span class="project-category">Robotics</span><span class="grade">High Distinction</span></div>
+<div class="project-card-body"><h3>Follow-Me TurtleBot</h3><p class="project-date">Oct 2025 - Nov 2025</p><p>A person-following robot using YOLOv8 and LiDAR with perception, navigation and control integrated in ROS.</p><p class="row-sub">Vision and navigation</p>
+<ul class="chips"><li>ROS 1</li><li>YOLOv8</li><li>LiDAR</li><li>MATLAB</li></ul></div>
+</article>
+<article class="project-card tile">
+<div class="project-card-head"><span class="project-category">Embedded Sensing</span><span class="grade">High Distinction</span></div>
+<div class="project-card-body"><h3>Car Safety System</h3><p class="project-date">Oct 2024 - Nov 2024</p><p>An Arduino-based prototype for real-time obstacle detection with escalating visual and audible driver alerts.</p><p class="row-sub">Sensing and validation</p>
+<ul class="chips"><li>Arduino</li><li>Ultrasonic Sensors</li><li>LCD</li><li>LEDs</li></ul></div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+<div class="container">
+<div class="section-head">
+<h2>Work Experience</h2>
+</div>
+<ol class="timeline">
+<li class="job job-pms" id="modular-rooftop-camera">
+<p class="job-date">Aug 2026 to Nov 2026</p>
+<div class="job-body">
+<h3>Embedded Software Assistant</h3>
+<p class="job-org">Pavement Management Services · Industry-Sponsored University Project</p>
+<div class="job-details job-details-pms">
+<div class="job-copy">
+<p>Contributed to Phase 1 design of a modular rooftop camera system, defining software and functional requirements for synchronised five-camera capture, GNSS geotagging, data handling and embedded interfaces. Evaluated NVIDIA Jetson edge-computing platforms and camera hardware.</p>
+</div>
+</div>
+</div>
+</li>
+<li class="job">
+<p class="job-date">May 2026 to Aug 2026</p>
+<div class="job-body">
+<h3>Engineering Intern, Embedded Software Lead</h3>
+<p class="job-org">Optik Consultancy, client: Royal North Shore Hospital</p>
+<div class="job-details">
+<div class="job-copy">
+<p>Led the ESP32 embedded software architecture for a portable respiratory-testing prototype, using modular firmware for touchscreen control, sensor acquisition and processing, test sequencing, system control and data storage. I designed the finite state machine governing the interface and complete respiratory-test workflow, then supported end-to-end integration and testing.</p>
+<p class="job-note"><strong>Achievement</strong> Helped develop a portable handheld respiratory-testing prototype costing under AU$300 to build, as an alternative to an approximately AU$70,000 stationary system.</p>
+</div>
+<figure class="scale job-scale" data-scale="" aria-labelledby="cost-comparison">
+<figcaption id="cost-comparison" class="scale-title">Respiratory-Testing Cost Comparison</figcaption>
+<div class="scale-row">
+<span class="scale-label">Original stationary system</span>
+<div class="scale-track"><span class="scale-bar scale-bar-full"></span></div>
+<strong>AU$70,000</strong>
+</div>
+<div class="scale-row">
+<span class="scale-label">Handheld prototype build cost</span>
+<div class="scale-track"><span class="scale-bar scale-bar-small"></span></div>
+<strong>Under AU$300</strong>
+</div>
+</figure>
+</div>
+</div>
+</li>
+</ol>
+<div class="earlier">
+<h3>Additional Experience</h3>
+<div class="earlier-grid">
+<article><h4>Myer</h4><p class="earlier-meta">Christmas Casual, Oct 2023 to Feb 2024</p><p>Customer service and accurate transaction handling during high-volume Christmas trading.</p></article>
+<article><h4>Industrial Engraving Solutions</h4><p class="earlier-meta">Warehouse Assistant, Sep 2023</p><p>Prepared, inspected and packaged high-volume solar-panel labels while maintaining quality and safety standards.</p></article>
+</div>
+</div>
+</div>
+</section>
+<!-- SKILLS -->
+<section class="section section-raised" id="skills">
+<div class="container">
+<div class="section-head">
+<h2>Skills</h2>
+</div>
+<dl class="skills">
+<div><dt>Software</dt><dd><ul class="chips"><li>Python</li><li>C++</li><li>MATLAB/Simulink</li><li>Multithreading</li><li>Software Architecture</li></ul></dd></div>
+<div><dt>Robotics &amp; Autonomous Systems</dt><dd><ul class="chips"><li>ROS 1</li><li>ROS 2</li><li>Nav2</li><li>Sensor Fusion</li><li>Path Planning</li><li>Motion Control</li><li>LiDAR</li><li>UWB</li><li>Drivetrain Design</li></ul></dd></div>
+<div><dt>Embedded &amp; Electronics</dt><dd><ul class="chips"><li>Arduino</li><li>STM32</li><li>Raspberry Pi</li><li>ESP32</li><li>NVIDIA Jetson (Evaluation)</li><li>PWM Motor Control</li><li>PCB Design and Assembly</li><li>Electronic Testing</li><li>Finite State Machines</li></ul></dd></div>
+<div><dt>AI &amp; Computer Vision</dt><dd><ul class="chips"><li>YOLO</li><li>OpenCV</li><li>DeepSORT</li><li>CNNs</li><li>Deep Learning</li><li>Image Processing</li></ul></dd></div>
+<div><dt>Systems &amp; Validation</dt><dd><ul class="chips"><li>Requirements Definition</li><li>System Integration</li><li>Verification and Validation</li><li>Fault Isolation</li><li>Technical Documentation</li><li>Automated Software Testing</li><li>Electromechanical Integration</li><li>Design for Additive Manufacturing</li></ul></dd></div>
+<div><dt>Tools</dt><dd><ul class="chips"><li>Git</li><li>GitHub</li><li>Ubuntu Linux</li><li>Altium Designer</li><li>WSL</li><li>CAD</li><li>3D Printing</li><li>Codex</li></ul></dd></div>
+</dl>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<div class="container">
+<div class="section-head">
+<h2>Connect with Rahul</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-copy">
+<p class="contact-availability">Available full-time from January 2027</p>
+<h3>Let’s Discuss Engineering Opportunities</h3>
+<p>I am seeking graduate and junior engineering opportunities where I can apply my technical skills, contribute to multidisciplinary engineering projects and continue developing as an engineer.</p>
+</div>
+<div class="contact-panel">
+<p class="contact-location">Based in Sydney, Australia</p>
+<div class="contact-actions">
+<a class="button button-primary" href="mailto:Rahulnarayanan5@outlook.com">Email Rahul</a>
+<a class="button button-ghost" href="assets/resume/Rahul_Narayanan_Resume.pdf" rel="noopener" target="_blank">Resume</a>
+<a class="button button-ghost" href="https://www.linkedin.com/in/rahul-narayanan-mtrn/" rel="noopener" target="_blank">LinkedIn</a>
+<a class="button button-ghost" href="https://github.com/rahulnarayanan03" rel="noopener" target="_blank">GitHub</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<a data-top="" href="#top">Back to top</a>
+</div>
+</footer>
+</body>
 </html>
