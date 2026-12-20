@@ -10,11 +10,13 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* ---------------- Theme ---------------- */
+  // Keep the browser toolbar stable and avoid capturing a full-page snapshot on Samsung Internet.
+  const samsungInternet = /SamsungBrowser\//i.test(navigator.userAgent);
   const themeChanged = new Set();
   const applyThemeUi = () => {
     const dark = root.dataset.theme !== 'light';
     themeButton?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeColour?.setAttribute('content', dark ? '#07111f' : '#d5dfe9');
+    if (!samsungInternet) themeColour?.setAttribute('content', dark ? '#07111f' : '#d5dfe9');
     themeChanged.forEach((fn) => fn());
   };
   const toggleTheme = () => {
@@ -24,7 +26,7 @@
   };
   let fadeEnd, themeTransition;
   themeButton?.addEventListener('click', () => {
-    if (reduceMotion.matches) return toggleTheme();
+    if (samsungInternet || reduceMotion.matches) return toggleTheme();
     if (document.startViewTransition) {
       if (themeTransition) return;
       themeTransition = document.startViewTransition(toggleTheme);

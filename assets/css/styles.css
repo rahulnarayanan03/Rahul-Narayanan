@@ -1074,3 +1074,35 @@ html[data-theme="dark"] .nav .icon-button::before {
   :root[data-device="phone"] .nav-link { font-stretch: 90%; }
   :root[data-device="phone"] .brand { font-stretch: 96%; font-size: .92rem; }
 }
+
+/* A single phone header. Only the five links scroll at enlarged text sizes. */
+:root[data-device="phone"] body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+:root[data-device="phone"] .brand-text { display: none; }
+:root[data-device="phone"] .nav {
+  width: calc(100% - 16px);
+  gap: 0;
+  padding: 4px;
+}
+:root[data-device="phone"] .brand {
+  width: 40px; height: 44px; justify-content: center;
+}
+:root[data-device="phone"] .brand-mark { width: 26px; height: 26px; }
+:root[data-device="phone"] .nav-actions { margin: 0; }
+:root[data-device="phone"] .nav .nav-links {
+  position: relative; inset: auto; margin: 0; padding: 0;
+  flex: 1 1 auto; min-width: 0; gap: 0;
+  border: 0; border-radius: 0; box-shadow: none;
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: none;
+}
+:root[data-device="phone"] .nav .nav-links::before,
+:root[data-device="phone"] .nav .nav-links::after { content: none; }
+:root[data-device="phone"] .nav .nav-link {
+  font-size: clamp(.75rem, 3.4vw, .95rem);
+  font-stretch: 96%; padding: 0 3px; min-height: 44px;
+}
+:root[data-device="phone"] .nav .nav-bubble { height: 38px; }
+@media (max-width: 355px) {
+  :root[data-device="phone"] .nav .nav-link { font-stretch: 85%; padding-inline: 2px; }
+  :root[data-device="phone"] .nav { width: calc(100% - 8px); }
+}
