@@ -1,4 +1,4 @@
-# Rahul Narayanan Portfolio | Revision 32
+# Rahul Narayanan Portfolio | Revision 33
 
 Open `index.html` in a browser, or run `python -m http.server 8000` in its folder and visit `http://localhost:8000`. The ZIP contains the complete static site with local fonts, images and the resume. No build or package installation is required.
 
