@@ -1052,11 +1052,11 @@ html[data-theme="dark"] .nav .icon-button::before {
 }
 :root[data-device="phone"] :is(.lidar, .pointer-ring) { display: none; }
 :root[data-device="phone"] .hero-copy { width: 100%; position: relative; }
-:root[data-device="phone"] .byline { margin-bottom: .65rem; padding-right: 28%; }
+:root[data-device="phone"] .byline { margin-bottom: .85rem; padding-right: 3px; justify-content: space-between; align-items: center; gap: .6rem; }
 :root[data-device="phone"] .byline strong { font-size: 1.05rem; }
 :root[data-device="phone"] .byline span { font-size: .92rem; }
 :root[data-device="phone"] .byline-photo {
-  position: absolute; right: 3px; top: 3.25rem;
+  position: static; order: 1;
   width: clamp(60px, 23cqi, 96px);
 }
 :root[data-device="phone"] .hero h1 {
