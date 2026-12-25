@@ -14,18 +14,45 @@
   const samsungInternet = /SamsungBrowser\//i.test(navigator.userAgent);
   const themeChanged = new Set();
   const applyThemeUi = () => {
-    const dark = root.dataset.theme !== 'light';
-    themeButton?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    if (!samsungInternet) themeColour?.setAttribute('content', dark ? '#07111f' : '#d5dfe9');
+    const theme = root.dataset.theme;
+    choices.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.choice === theme)));
+    themeButton.setAttribute('aria-label', 'Choose theme, current theme ' + choices.find(el => el.dataset.choice === theme).textContent);
+    if (!samsungInternet) themeColour?.setAttribute('content', getComputedStyle(root).getPropertyValue('--board').trim());
     themeChanged.forEach((fn) => fn());
   };
-  const toggleTheme = () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  const menu = document.getElementById('theme-options');
+  const choices = [...menu.querySelectorAll('[data-choice]')];
+  function displayMenu(open) {
+    menu.hidden = !open;
+    themeButton.setAttribute('aria-expanded', String(open));
+    if (open) choices.find(el => el.dataset.choice === root.dataset.theme).focus({preventScroll:true});
+  }
+  const dismissThemeMenu = () => displayMenu(false);
+  window.addEventListener('blur', dismissThemeMenu);
+  window.addEventListener('pagehide', dismissThemeMenu);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) dismissThemeMenu();
+  });
+  themeButton.addEventListener('click', () => displayMenu(menu.hidden));
+  document.addEventListener('pointerdown', e => {
+    if (!menu.hidden && !themeButton.parentElement.contains(e.target)) displayMenu(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (!menu.hidden && !themeButton.parentElement.contains(e.target)) displayMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (!menu.hidden && e.key === 'Escape') { displayMenu(false); themeButton.focus({preventScroll:true}); }
+  });
+  function chooseTheme(value) {
+    displayMenu(false);
+    themeButton.focus({preventScroll:true});
+    if (value === root.dataset.theme || themeTransition) return;
+    const toggleTheme = () => {
+    root.dataset.theme = value;
     try { localStorage.setItem('rn-theme', root.dataset.theme); } catch { /* theme still applies for this visit */ }
     applyThemeUi();
   };
-  let fadeEnd, themeTransition;
-  themeButton?.addEventListener('click', () => {
+
     if (reduceMotion.matches) return toggleTheme();
     if (!samsungInternet && document.startViewTransition) {
       if (themeTransition) return;
@@ -38,7 +65,16 @@
     toggleTheme();
     clearTimeout(fadeEnd);
     fadeEnd = setTimeout(() => root.classList.remove('theme-fade'), 710);
-  });
+  }
+  let fadeEnd, themeTransition;
+  choices.forEach(el => el.addEventListener('click', () => chooseTheme(el.dataset.choice)));
+  const syncLinkedIn = () => {
+    document.querySelectorAll('a[href^="https://www.linkedin.com/"]').forEach(link => {
+      link.target = root.dataset.device === 'phone' || root.dataset.input === 'touch' ? '_self' : '_blank';
+    });
+  };
+  syncLinkedIn();
+  new MutationObserver(syncLinkedIn).observe(root, {attributes:true, attributeFilter:['data-device','data-input']});
 
   /* ---------------- Live device detection ----------------
      rnClassify() (defined in <head>) sets data-device / data-input / data-orient / data-layout
@@ -66,7 +102,8 @@
   let hovered = null, focused = null, active = null, destination = null;
   let settleTimer, slideFrame;
   const alignBubble = () => {
-    const link = hovered || focused || destination || active;
+    const desktop = root.dataset.device === 'desktop';
+    const link = desktop ? active : hovered || focused || destination || active;
     bubble.classList.toggle('tracking', Boolean(hovered || focused));
     if (link) {
       bubble.style.setProperty('--bubble-x', link.offsetLeft + 'px');
@@ -131,19 +168,22 @@
   const sections = navLinks.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
   let ticking = false;
   let lastActive = null;
-  let activationLine = 0;
+  let activationLines = [];
   const measureActivation = () => {
-    activationLine = (parseFloat(getComputedStyle(root).scrollPaddingTop) || header.getBoundingClientRect().bottom) + 2;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || header.getBoundingClientRect().bottom;
+    activationLines = sections.map(section => root.dataset.device === 'desktop'
+      ? padding + parseFloat(getComputedStyle(section).scrollMarginTop) + 0.5
+      : padding + 2);
   };
   measureActivation();
   const onScroll = () => {
     ticking = false;
 
-    const line = activationLine;
+
     let current = null;
-    sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s; });
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= activationLines[i]) current = s; });
     // At the very bottom, the last section is always the active one.
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - (root.dataset.device === 'desktop' ? 0.5 : 4)) current = sections[sections.length - 1];
     if (window.scrollY < 120) current = null;
 
     header?.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -153,6 +193,8 @@
     }
     if (current === lastActive) return;
     lastActive = current;
+    root.dataset.activeSection = current?.id || '';
+    document.dispatchEvent(new Event('portfolio-section'));
     navLinks.forEach((l) => {
       const on = current && l.getAttribute('href') === '#' + current.id;
       l.classList.toggle('active', !!on);
@@ -252,6 +294,7 @@
     const cs = getComputedStyle(root);
     col = {
       signal: cs.getPropertyValue('--scan').trim() || col.signal,
+      cursorReturn: cs.getPropertyValue('--cursor-return').trim(),
       gold: cs.getPropertyValue('--target').trim() || col.gold,
       ink: cs.getPropertyValue('--ink').trim() || col.ink,
     };
@@ -403,7 +446,7 @@
       if (level > 0) buckets[(p.hit ? FADE_BUCKETS : 0) + level].push(p);
     }
     for (let kind = 0; kind < 2; kind++) {
-      ctx.fillStyle = kind ? col.gold : col.signal;
+      ctx.fillStyle = kind ? (col.cursorReturn || col.gold) : col.signal;
       const size = (kind ? 3 : 2.4) * unit;
       for (let level = 1; level < FADE_BUCKETS; level++) {
         const bucket = buckets[kind * FADE_BUCKETS + level];
@@ -615,7 +658,7 @@
   function update(art) {
     const card = art.closest('.feature');
     const stop = () => card.classList.remove('playing');
-    if (motion.matches || document.hidden || !visible.has(art)) {
+    if (document.documentElement.dataset.activeSection !== 'projects' || motion.matches || document.hidden || !visible.has(art)) {
       clearTimeout(timers.get(art));
       timers.delete(art);
       stop();
@@ -633,6 +676,7 @@
   }
   const graphics = document.querySelectorAll('.feature .feature-art');
   const refresh = () => graphics.forEach(update);
+  document.addEventListener('portfolio-section', refresh);
   document.addEventListener('visibilitychange', refresh);
   motion.addEventListener('change', refresh);
   if ('IntersectionObserver' in window) {
