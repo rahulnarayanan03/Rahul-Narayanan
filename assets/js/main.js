@@ -68,10 +68,16 @@
   }
   let fadeEnd, themeTransition;
   choices.forEach(el => el.addEventListener('click', () => chooseTheme(el.dataset.choice)));
+  const linkedInProfiles = Array.from(document.querySelectorAll('a[href^="https://www.linkedin.com/in/"]'),
+    link => ({ link, web: link.href }));
   const syncLinkedIn = () => {
-    document.querySelectorAll('a[href^="https://www.linkedin.com/"]').forEach(link => {
-      link.target = root.dataset.device === 'phone' || root.dataset.input === 'touch' ? '_self' : '_blank';
-    });
+    const app = samsungInternet && /Android/i.test(navigator.userAgent);
+    for (const { link, web } of linkedInProfiles) {
+      link.target = app || root.dataset.device === 'phone' || root.dataset.input === 'touch' ? '_self' : '_blank';
+      link.href = app
+        ? web.replace('https://', 'intent://') + '#Intent;scheme=https;package=com.linkedin.android;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+        : web;
+    }
   };
   syncLinkedIn();
   new MutationObserver(syncLinkedIn).observe(root, {attributes:true, attributeFilter:['data-device','data-input']});
